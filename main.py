@@ -1,24 +1,24 @@
 import os
 
 from dotenv import load_dotenv
+from groq import Groq
 
 load_dotenv()
 
+# Initialize the client
+client = Groq(
+    api_key=os.environ.get("GROQ_API_KEY"),
+)
 
-def main():
-    print("Hello from langchain-course!")
-    print(f"Your API key is: {os.environ.get('GEMINI_API_KEY')}")
+# Generate a response
+chat_completion = client.chat.completions.create(
+    messages=[
+        {
+            "role": "user",
+            "content": "Explain how to use open source models with Groq in two sentences.",
+        }
+    ],
+    model="llama-3.1-8b-instant",  # You can swap this with any supported open-source model
+)
 
-
-if __name__ == "__main__":
-    main()
-
-# from google import genai
-
-# # The client gets the API key from the environment variable `GEMINI_API_KEY`.
-# client = genai.Client()
-
-# response = client.models.generate_content(
-#     model="gemini-3-flash-preview", contents="Explain how AI works in a few words"
-# )
-# print(response.text)
+print(chat_completion.choices[0].message.content)
